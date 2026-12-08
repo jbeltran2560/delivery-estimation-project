@@ -10,7 +10,7 @@ Actual: "<?php echo $_POST["factu"];?>"<br>
 Type: "<?php echo $_POST["ftype"];?>"<br>
 Size: "<?php echo $_POST["fsize"];?>"<br>
 -->
-<?php
+<?php require 'variables.php';
 
 //variables
 //error
@@ -53,40 +53,6 @@ function dataRange($firstDate, $secndDate,$timeDate) {
         echo $timeDate, ' date out of range. <br>';
         $e++;
     }
-}
-
-define("POSTCARD", "postcard");
-define("POST_MAX", 6);
-define("POST_MIN", 3);
-define("LETTER", "letter");
-define("LETT_MAX", 11);
-define("LETT_MIN", 5);
-define("FLAT", "envelope");
-define("FLAT_MAX", 15);
-define("FLAT_MIN", 12);
-define("PARCEL", "parcel");
-define("PRCL_MAX", 27);
-define("PRCL_MIN", 6);
-define("UNDEFINED", "undefinied");
-
-function itemName($inPack){
-    switch ($inPack) {
-        case "post":
-            $inPack = POSTCARD;
-            break;
-        case "lett":
-            $inPack = LETTER;
-            break;
-        case "flat":
-            $inPack = FLAT;
-            break;
-        case "prcl":
-            $inPack = PARCEL;
-            break;
-        default:
-            $inPack = UNDEFINED;
-    }
-    return $inPack;
 }
 
 function sizeRange($srForm,$srPack,$srNumA,$srNumB) {
