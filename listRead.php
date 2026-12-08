@@ -23,28 +23,6 @@ function dateSlice ($fDate = 01022012){
     return $month[$fMonth - 1]. " ". $fDay. ", ". $fYear;
 }
 
-function itemList($ilArray, $ilNum){
-    $ilType = $ilArray[$ilNum][1];
-    switch ($ilType) {
-        case "post":
-            $ilType = "postcard";
-            break;
-        case "lett":
-            $ilType = "letter";
-            break;
-        case "flat":
-            $ilType = "envelope";
-            break;
-        case "prcl":
-            $ilType = "parcel";
-            break;
-        default:
-            $ilType = "undefined";
-    }
-    $ilText = $ilArray[$ilNum][0]. " was ordered on ". dateSlice($ilArray[$ilNum][3]). ", with expected delivery ". dateSlice($ilArray[$ilNum][4]). ", and arrived ". dateSlice($ilArray[$ilNum][5]). ". The package was a ". $ilArray[$ilNum][2]. " inch long ". $ilType. ".";
-    return $ilText;
-}
-
 //Checks if file exists before majority of code is executed
 if(! file_exists("dlist.txt")){
     echo "File does not exist.". "<br/>";
