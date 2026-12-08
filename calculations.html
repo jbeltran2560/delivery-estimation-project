@@ -29,6 +29,17 @@
 <p>Sorting requires at least two entries in the list to work properly.</p>
 <p>Check the data if estimations are inaccurate.</p>
 <p>Always make a backup of the list in case of the file being lost.</p>
+<h1> Estimations </h1>
+<form action = "est.php" method = "post" target="calculate">
+    <select id = "ftype" name = "ftype">
+        <option value="post">Postcard</option>
+        <option value="lett">Letter</option>
+        <option value="flat">Flat envelope</option>
+        <option value="prcl">Parcel</option>
+    </select> <br>
+    <button type="submit">Estimate Delivery Time</button>
+</form>
+
 <p><a href = "list.html">Modify list</a></p>
 <p><a href = "homepage.html">Return Home</a></p>
 </body>
